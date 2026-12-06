@@ -50,3 +50,19 @@ Phone numbers for the hub use Ofcom's range reserved for drama, so they don't be
 - JavaScript syntax checked with `node --check js/script.js`.
 - Static HTML check covered local `href`/`src` paths and duplicate IDs across all six pages. No missing local paths or duplicate IDs found.
 - Browser checks still to perform: keyboard-only form navigation, reduced-motion booking steps, malformed confirmation URL, and long confirmation text at 320px width.
+
+## Commit workflow
+Commit history from December 2026 onward records the design process as it happens.
+
+- **One change per commit.** For example, one page section, one bug fix, or one accessibility improvement.
+- **Commit at least once per work session**, and push to GitHub at the end of it.
+- **Subject line:** a verb plus what changed, in under 60 characters (`Add FAQ accordion to contact page`).
+- **Body:** why the change was made, such as user feedback, a test result, or a design principle.
+- The template in `.gitmessage` shows this format when you run `git commit` without `-m`.
+
+Quick routine:
+```
+git add -A
+git commit
+git push
+```
