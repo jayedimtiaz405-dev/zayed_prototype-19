@@ -1,0 +1,11 @@
+
+# Subject: what this commit does, in under 60 characters.
+# Start with a verb: Add / Fix / Improve / Update / Remove / Refactor
+#   e.g. "Add opening hours table to contact page"
+#
+# Body (optional, after a blank line): WHY you made the change.
+# Mention the design reason, user feedback, or HCI principle, e.g.
+#   "Users in testing couldn't find opening hours, so moved them
+#    above the form (visibility of system status)."
+#
+# Lines starting with # are ignored.
