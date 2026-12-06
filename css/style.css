@@ -19,8 +19,10 @@
   --white: #ffffff;
   --ink: #1d1d24;
   --muted: #4b4f5c;       /* 8.0:1 */
-  --line: #d8d4cc;
+  --line: #d8d4cc;        /* decorative dividers only */
+  --control: #6b7080;     /* borders of form controls and buttons (4.9:1 on white, WCAG 1.4.11) */
   --focus: #0b63ce;       /* blue focus ring – distinct from coral and navy */
+  --focus-on-dark: #ffd166; /* focus ring on navy areas (9.9:1) */
   --error: #b00020;
   --ok: #1d6b45;
 
@@ -35,7 +37,7 @@
 /* Settings toggled from the "Display settings" menu (see js/script.js, section 2) */
 html.large-text { font-size: 120%; }
 html.high-contrast {
-  --cream: #ffffff; --ink: #000000; --muted: #1d1d1d; --line: #000000;
+  --cream: #ffffff; --ink: #000000; --muted: #1d1d1d; --line: #000000; --control: #000000;
   --navy: #000000; --navy-2: #000000; --coral: #8a1c00;
   --lilac: #ffffff; --mint: #ffffff; --sun: #ffffff; --coral-soft: #ffffff;
 }
@@ -62,6 +64,8 @@ a { color: var(--coral); text-underline-offset: 3px; text-decoration-thickness: 
 a:hover { color: var(--navy); }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+/* The blue ring is only 2.5:1 on navy, so dark areas use yellow instead */
+.utility :focus-visible, .band :focus-visible, .ticket :focus-visible, .footer :focus-visible { outline-color: var(--focus-on-dark); }
 :target, h1, h2, .error-summary, input, select, textarea { scroll-margin-top: 100px; }
 
 .sr-only {
@@ -236,7 +240,7 @@ main { display: block; }
 .chips { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.25rem 0.1rem 0.6rem; margin-bottom: 0.5rem; scrollbar-width: thin; }
 .chip {
   flex-shrink: 0; min-height: 44px; padding: 0.4rem 1rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  border: 1px solid var(--control); border-radius: 999px; background: var(--white);
   font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
 }
 .chip:hover { border-color: var(--navy); }
@@ -267,7 +271,7 @@ dialog::backdrop { background: rgba(27, 42, 74, 0.55); }
 .date-strip button {
   flex: 0 0 auto; scroll-snap-align: start;
   width: 72px; min-height: 88px; padding: 0.4rem 0;
-  border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+  border: 1px solid var(--control); border-radius: 14px; background: var(--white);
   font: inherit; cursor: pointer; color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15;
 }
@@ -305,7 +309,7 @@ label, .label { display: block; font-weight: 700; margin-bottom: 0.3rem; color: 
 .hint { display: block; color: var(--muted); font-size: 0.93rem; margin-bottom: 0.35rem; }
 input[type=text], input[type=email], input[type=tel], input[type=search], input[type=number], select, textarea {
   width: 100%; min-height: 48px; padding: 0.7rem 0.9rem;
-  border: 2px solid #8b8f9b; border-radius: var(--radius-sm); background: var(--white);
+  border: 2px solid var(--control); border-radius: var(--radius-sm); background: var(--white);
   font: inherit; color: var(--ink);
 }
 textarea { min-height: 130px; resize: vertical; }
@@ -318,7 +322,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; }
 .check input { width: 24px; height: 24px; margin: 0.15rem 0 0; flex-shrink: 0; accent-color: var(--navy); }
 .check label { font-weight: 400; margin: 0; }
 
-.stepper { display: inline-flex; align-items: center; border: 2px solid #8b8f9b; border-radius: var(--radius-sm); overflow: hidden; }
+.stepper { display: inline-flex; align-items: center; border: 2px solid var(--control); border-radius: var(--radius-sm); overflow: hidden; }
 .stepper button { width: 48px; height: 48px; border: none; background: var(--lilac); color: var(--navy); font-size: 1.4rem; cursor: pointer; }
 .stepper input { width: 64px; border: none !important; text-align: center; border-radius: 0; min-height: 48px; }
 
@@ -460,7 +464,7 @@ blockquote { margin: 1rem 0; padding: 0 0 0 1.1rem; border-left: 4px solid var(-
 @media (min-width: 600px) { .type-pick { grid-template-columns: 1fr 1fr; } }
 .type-option {
   display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 400; cursor: pointer;
-  border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 1rem; background: var(--white);
+  border: 2px solid var(--control); border-radius: var(--radius-sm); padding: 1rem; background: var(--white);
 }
 .type-option input { width: 24px; height: 24px; margin: 0.1rem 0 0; flex-shrink: 0; accent-color: var(--navy); }
 .type-option strong { display: block; color: var(--navy); }
@@ -472,11 +476,11 @@ blockquote { margin: 1rem 0; padding: 0 0 0 1.1rem; border-left: 4px solid var(-
 .seg input, .slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg span, .slot > span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1rem;
-  border: 2px solid var(--line); border-radius: 999px; background: var(--white); cursor: pointer;
+  border: 2px solid var(--control); border-radius: 999px; background: var(--white); cursor: pointer;
 }
 .seg input:checked + span, .slot input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .seg input:focus-visible + span, .slot input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-.slot.taken > span { text-decoration: line-through; color: #8b8f9b; cursor: not-allowed; background: #f3f1ec; }
+.slot.taken > span { text-decoration: line-through; color: #5f636e; cursor: not-allowed; background: #f3f1ec; }
 
 /* Events: "Fits around my day" filters */
 .fit-day { margin: 0; flex: 1 1 260px; }
@@ -600,7 +604,7 @@ blockquote { margin: 1rem 0; padding: 0 0 0 1.1rem; border-left: 4px solid var(-
 .steps li { flex: 1 0 auto; }
 .steps a {
   display: flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0.4rem 0.9rem;
-  border: 2px solid var(--line); border-radius: 999px; background: var(--white);
+  border: 2px solid var(--control); border-radius: 999px; background: var(--white);
   color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap;
 }
 .steps .num {
