@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wellness Central is a free Community Wellbeing Hub: local services, events and support for everyone.">
+  <title>Home – Wellness Central</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="utility">
+    <div class="wrap">
+      <p>Call <a href="tel:03069990000">0306 999 0000</a><span class="hide-sm"> · Open Monday to Saturday</span></p>
+      <div class="display-menu">
+        <button type="button" class="util-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">Display settings</button>
+        <div class="display-panel" id="display-panel" hidden>
+          <p>Display settings</p>
+          <div class="switch-row">
+            <span id="lbl-large">Larger text</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-large" data-setting="large-text"></button>
+          </div>
+          <div class="switch-row">
+            <span id="lbl-contrast">High contrast</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-contrast" data-setting="high-contrast"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.webp" alt="Wellness Central – Community Wellbeing Hub, home page" width="520" height="177">
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="bars" aria-hidden="true"></span>Menu
+      </button>
+      <nav class="top-nav" id="main-nav" aria-label="Main">
+        <ul>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li class="nav-book"><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-coral btn-sm book-cta" href="booking.html">Book an event</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Wellness Central · Community Wellbeing Hub</span>
+          <h1 id="hero-title">Free wellbeing support, <em>close to home</em></h1>
+          <p class="lead">Find a local support service, join a group or event, or book a one-to-one chat. Open to everyone, no referral needed.</p>
+          <div class="hero-actions">
+            <a class="btn btn-coral btn-lg" href="services.html">Find a service</a>
+            <a class="btn btn-lg" href="events.html">See upcoming events</a>
+          </div>
+          <p class="hero-book">Know what you need? <a href="booking.html">Book a place or appointment online</a></p>
+          <ul class="hero-points" aria-label="Good to know">
+            <li>Free to use</li>
+            <li>No referral needed</li>
+            <li>Open Monday to Saturday</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <img src="images/home.webp" srcset="images/home-small.webp 480w, images/home.webp 800w" sizes="(min-width: 960px) 506px, calc(100vw - 40px)" fetchpriority="high" decoding="async" width="800" height="501" alt="Black letter tiles on a grey stone surface spelling out Mental Health Matters">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="tasks-title">
+      <div class="wrap">
+        <h2 id="tasks-title">How can we help you today?</h2>
+        <div class="quick-tasks">
+          <a class="qt-1" href="services.html?cat=mental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H8l-4 4z"/></svg>I need someone to talk to</a>
+          <a class="qt-2" href="#relax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg>I need to relax</a>
+          <a class="qt-3" href="services.html?q=stress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>I need help with stress</a>
+          <a class="qt-4" href="booking.html?type=appointment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z"/><path d="M9 13l2 2 4-4"/></svg>I want to book an appointment</a>
+          <a class="qt-1" href="services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Find a wellbeing service</a>
+          <a class="qt-2" href="events.html?type=family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg>Things to do with my family</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" style="background:#fff;" aria-labelledby="week-title">
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="week-title">Happening soon</h2>
+          <a href="events.html">All events</a>
+        </div>
+        <div class="grid three" id="home-events">
+          <p>See <a href="events.html">what's on</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section relax" id="relax" aria-labelledby="relax-title">
+      <div class="wrap relax-grid">
+        <div>
+          <span class="eyebrow">Quick relaxation</span>
+          <h2 id="relax-title">Got 5 minutes? Take a breather.</h2>
+          <p>Box breathing is a simple way to calm down quickly. Breathe in, hold, breathe out and hold, each for a count of four. Choose how long you have, then press Start.</p>
+          <div class="chips" role="group" aria-label="How long do you have?">
+            <button type="button" class="chip" data-mins="1" aria-pressed="false">1 minute</button>
+            <button type="button" class="chip" data-mins="3" aria-pressed="true">3 minutes</button>
+            <button type="button" class="chip" data-mins="5" aria-pressed="false">5 minutes</button>
+          </div>
+          <div class="breathe-controls">
+            <button type="button" class="btn btn-coral" id="breathe-start">Start</button>
+            <span id="breathe-left" class="hint" style="margin:0;"></span>
+          </div>
+        </div>
+        <div class="breathe-box" aria-hidden="false">
+          <div class="breathe-circle" id="breathe-circle"></div>
+          <p class="breathe-word" id="breathe-word" aria-live="polite">Ready when you are</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <details class="guides-more">
+          <summary>Short guides for busy days <span class="hint" style="display:inline;margin:0;">(sleep, stretching, feeling overwhelmed, making time for you)</span></summary>
+        <div class="grid guides">
+          <details class="card">
+            <summary><strong>Sleep better tonight</strong> <span class="hint" style="display:inline;margin:0;">· 2 min read</span></summary>
+            <ul>
+              <li>Go to bed and get up at the same time each day, even at weekends.</li>
+              <li>Put your phone away 30 minutes before bed, or turn on night mode.</li>
+              <li>If your mind is busy, write tomorrow's to-do list before you go to bed.</li>
+              <li>Keep your bedroom cool, dark and quiet.</li>
+            </ul>
+            <p><a href="events.html">Join our online Sleep Better session</a></p>
+          </details>
+          <details class="card">
+            <summary><strong>A 5-minute desk stretch</strong> <span class="hint" style="display:inline;margin:0;">· 5 min</span></summary>
+            <ol>
+              <li>Roll your shoulders back slowly 10 times.</li>
+              <li>Tilt your ear towards each shoulder and hold for 15 seconds.</li>
+              <li>Link your fingers and stretch your arms above your head.</li>
+              <li>Stand up, rise onto your toes 10 times, then sit back down.</li>
+            </ol>
+          </details>
+          <details class="card">
+            <summary><strong>Feeling overwhelmed? Try 5-4-3-2-1</strong> <span class="hint" style="display:inline;margin:0;">· 2 min</span></summary>
+            <p>Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. It brings your attention back to the present.</p>
+            <p>If you feel like this often, <a href="booking.html?type=appointment&amp;service=wellbeing-chat">book a free wellbeing chat</a>.</p>
+          </details>
+          <details class="card">
+            <summary><strong>Making time for you</strong> <span class="hint" style="display:inline;margin:0;">· 3 min read</span></summary>
+            <ul>
+              <li>Put 10 minutes for yourself in your calendar, just like a meeting.</li>
+              <li>Pair self-care with things you already do, such as a short walk on the school run.</li>
+              <li>Ask for help: share chores, or swap childcare with a friend.</li>
+              <li>Looking after yourself is not selfish. It helps you look after others.</li>
+            </ul>
+          </details>
+        </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="news-title">Community news and success stories</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Show">
+          <button type="button" class="chip" data-topic="all" aria-pressed="true">Everything</button>
+          <button type="button" class="chip" data-topic="story" aria-pressed="false">Success stories</button>
+          <button type="button" class="chip" data-topic="news" aria-pressed="false">Hub news</button>
+        </div>
+        <p class="status" id="news-status" role="status" aria-live="polite">Showing 6 items</p>
+        <div class="grid three">
+        <article class="card" id="story-margaret" data-kind="story">
+          <span class="pill">Success story</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">"It's not really about the walking. It's the people."</h2>
+          <p class="hint" style="margin:0;">Margaret, 68 · Walk and Talk</p>
+          <p>After retiring and losing her husband, Margaret rarely left the house until a neighbour persuaded her to try the Tuesday walk.</p>
+          <div class="more" id="margaret-more" hidden>
+            <blockquote>I was nervous the first time, but everyone was so kind. Now I look forward to Tuesdays all week.</blockquote>
+            <p>Six months later she walks twice a week and has trained as a volunteer walk leader, welcoming new walkers the way she was welcomed.</p>
+          </div>
+          <button type="button" class="text-btn" data-more aria-expanded="false" aria-controls="margaret-more">Read the full story</button>
+        </article>
+        <article class="card" id="story-evenings" data-kind="news">
+          <span class="pill">Hub news</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">Late opening every Wednesday</h2>
+          <p class="hint" style="margin:0;">From the Hub team</p>
+          <p>Residents who work during the day told us they couldn't get to sessions, so we're now open until 8pm every Wednesday. The peer support circle, Getting Online and benefits advice will all run in the evening.</p>
+        </article>
+        <article class="card" id="story-amir" data-kind="story">
+          <span class="pill">Success story</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">From stressed to supported</h2>
+          <p class="hint" style="margin:0;">Amir, 34 · Talk Space and money advice</p>
+          <p>Work stress and debt were affecting Amir's sleep. At Talk Space, staff linked him with the debt advisers in the same building.</p>
+          <div class="more" id="amir-more" hidden>
+            <blockquote>Having everything in one place meant I didn't have to tell my story five times.</blockquote>
+            <p>With a repayment plan in place, Amir now goes to the Sleep Better sessions and has recommended the hub to colleagues.</p>
+          </div>
+          <button type="button" class="text-btn" data-more aria-expanded="false" aria-controls="amir-more">Read the full story</button>
+        </article>
+        <article class="card" id="story-funding" data-kind="news">
+          <span class="pill">Hub news</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">Family sessions funded for another year</h2>
+          <p class="hint" style="margin:0;">From the Hub team</p>
+          <p>Local council funding means the Parents' Coffee Morning and Dads' and Kids' Club will carry on. A new group for parents of teenagers starts in the spring.</p>
+        </article>
+        <article class="card" id="story-sofia" data-kind="story">
+          <span class="pill">Success story</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">Video-calling her grandchildren</h2>
+          <p class="hint" style="margin:0;">Sofia, 79 · Getting Online</p>
+          <p>Sofia's family live in Portugal. After three Getting Online sessions she video-calls them from her tablet every Sunday.</p>
+        </article>
+        <article class="card" id="story-volunteers" data-kind="news">
+          <span class="pill">Hub news</span>
+          <h2 style="font-size:1.35rem;margin:0.3rem 0 0;">We're looking for volunteers</h2>
+          <p class="hint" style="margin:0;">From the Hub team</p>
+          <p>Could you spare two hours a week? We need walk leaders, café helpers and digital volunteers. Full training is given. <a href="contact.html">Get in touch</a> to find out more.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="urgent-title">
+      <div class="band">
+        <h2 id="urgent-title">Need help right now?</h2>
+        <p>Wellness Central is not an emergency or crisis service, and our phone line is only open during opening hours.</p>
+        <ul class="help-list">
+          <li><strong>Someone is in danger or their life is at risk:</strong> call <a href="tel:999">999</a> or go to A&amp;E.</li>
+          <li><strong>Urgent mental health help (England):</strong> call <a href="tel:111">NHS 111</a> and choose option 2. Open 24 hours.</li>
+          <li><strong>To talk to someone, any time:</strong> call Samaritans free on <a href="tel:116123">116 123</a>. Open 24 hours.</li>
+          <li><strong>Prefer to text:</strong> text SHOUT to <a href="sms:85258">85258</a>. Free, 24 hours.</li>
+        </ul>
+        <a class="btn" href="contact.html">Other ways to get help</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Wellness Central Community Wellbeing Hub</h2>
+          <p>12 Park Lane, Coventry, CV1 2AB<br>
+          <a href="tel:03069990000">0306 999 0000</a> · <a href="mailto:wellnesscentral@gmail.com">wellnesscentral@gmail.com</a></p>
+          <p>Open Monday to Saturday. Late opening on Wednesdays until 8pm.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="services.html">Service directory</a></li>
+            <li><a href="events.html">What's on</a></li>
+            <li><a href="booking.html">Book an event</a></li>
+            <li><a href="index.html#news">News and stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="contact.html#faq">Questions and answers</a></li>
+            <li><a href="contact.html#accessibility">Accessibility</a></li>
+            <li><a href="contact.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

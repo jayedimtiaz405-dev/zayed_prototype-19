@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upcoming groups, workshops and activities at Wellness Central. Pick a date and book a place.">
+  <title>What's on – Wellness Central</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="utility">
+    <div class="wrap">
+      <p>Call <a href="tel:03069990000">0306 999 0000</a><span class="hide-sm"> · Open Monday to Saturday</span></p>
+      <div class="display-menu">
+        <button type="button" class="util-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">Display settings</button>
+        <div class="display-panel" id="display-panel" hidden>
+          <p>Display settings</p>
+          <div class="switch-row">
+            <span id="lbl-large">Larger text</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-large" data-setting="large-text"></button>
+          </div>
+          <div class="switch-row">
+            <span id="lbl-contrast">High contrast</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-contrast" data-setting="high-contrast"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.webp" alt="Wellness Central – Community Wellbeing Hub, home page" width="520" height="177">
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="bars" aria-hidden="true"></span>Menu
+      </button>
+      <nav class="top-nav" id="main-nav" aria-label="Main">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="events.html" aria-current="page">Events</a></li>
+            <li class="nav-book"><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-coral btn-sm book-cta" href="booking.html">Book an event</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div class="page-head page-head-pic">
+        <div>
+          <span class="eyebrow">Events and activities</span>
+          <h1>What's on</h1>
+          <p>Pick a highlighted day on the calendar to see what's happening, or browse everything coming up.</p>
+        </div>
+        <img src="images/events.webp" srcset="images/events-small.webp 480w, images/events.webp 800w" sizes="(min-width: 760px) 400px, calc(100vw - 40px)" fetchpriority="high" decoding="async" width="800" height="596"
+             alt="Illustration of a green alarm clock in front of a wall calendar and a desk calendar">
+      </div>
+
+      <div class="events-layout">
+        <aside class="events-side" aria-label="Choose a date and filter events">
+          <section class="calendar" aria-labelledby="cal-title">
+            <div class="calendar-header">
+              <button type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
+              <h2 id="cal-title" aria-live="polite">Month</h2>
+              <button type="button" id="cal-next" aria-label="Next month">&#8250;</button>
+            </div>
+            <table>
+              <caption class="sr-only">Calendar. Dates with events are buttons.</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><abbr title="Monday">Mon</abbr></th>
+                  <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+                  <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+                  <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+                  <th scope="col"><abbr title="Friday">Fri</abbr></th>
+                  <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+                  <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+                </tr>
+              </thead>
+              <tbody id="cal-body"></tbody>
+            </table>
+            <p class="calendar-key"><span class="key-swatch" aria-hidden="true"></span> Days with a dot have events. Select one to see them.</p>
+          </section>
+
+          <div class="field">
+            <label for="event-type">Type of event</label>
+            <select id="event-type"><option value="all">All types</option></select>
+          </div>
+          <fieldset class="fit-day">
+            <legend>Fits around my day</legend>
+            <div class="check"><input type="checkbox" id="f-evening"><label for="f-evening">Evenings (after 5pm) and weekends</label></div>
+            <div class="check"><input type="checkbox" id="f-short"><label for="f-short">Under 1 hour</label></div>
+            <div class="check"><input type="checkbox" id="f-online"><label for="f-online">Online, from home</label></div>
+          </fieldset>
+        </aside>
+
+        <section aria-labelledby="list-title">
+          <h2 id="list-title" class="sr-only">Events</h2>
+          <div class="list-bar">
+            <p class="status" id="event-status" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn-sm btn-ghost" id="clear-day" hidden>Show all dates</button>
+
+          </div>
+          <div id="event-list">
+            <noscript><p class="empty">Please turn on JavaScript to see events, or call 0306 999 0000.</p></noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Wellness Central Community Wellbeing Hub</h2>
+          <p>12 Park Lane, Coventry, CV1 2AB<br>
+          <a href="tel:03069990000">0306 999 0000</a> · <a href="mailto:wellnesscentral@gmail.com">wellnesscentral@gmail.com</a></p>
+          <p>Open Monday to Saturday. Late opening on Wednesdays until 8pm.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="services.html">Service directory</a></li>
+            <li><a href="events.html">What's on</a></li>
+            <li><a href="booking.html">Book an event</a></li>
+            <li><a href="index.html#news">News and stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="contact.html#faq">Questions and answers</a></li>
+            <li><a href="contact.html#accessibility">Accessibility</a></li>
+            <li><a href="contact.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

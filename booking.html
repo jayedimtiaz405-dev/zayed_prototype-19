@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book a place at a Wellness Central event on one simple page.">
+  <title>Book an event – Wellness Central</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="utility">
+    <div class="wrap">
+      <p>Call <a href="tel:03069990000">0306 999 0000</a><span class="hide-sm"> · Open Monday to Saturday</span></p>
+      <div class="display-menu">
+        <button type="button" class="util-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">Display settings</button>
+        <div class="display-panel" id="display-panel" hidden>
+          <p>Display settings</p>
+          <div class="switch-row">
+            <span id="lbl-large">Larger text</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-large" data-setting="large-text"></button>
+          </div>
+          <div class="switch-row">
+            <span id="lbl-contrast">High contrast</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-contrast" data-setting="high-contrast"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.webp" alt="Wellness Central – Community Wellbeing Hub, home page" width="520" height="177">
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="bars" aria-hidden="true"></span>Menu
+      </button>
+      <nav class="top-nav" id="main-nav" aria-label="Main">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li class="nav-book"><a href="booking.html" aria-current="page">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-coral btn-sm book-cta" href="booking.html" aria-current="page">Book an event</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div class="page-head page-head-pic">
+        <div>
+          <span class="eyebrow">Booking</span>
+          <h1>Book a place</h1>
+          <p>Book an event or a one-to-one appointment here in about 2 minutes. No phone call needed. Your booking summary updates as you go.</p>
+        </div>
+        <img src="images/booking.webp" srcset="images/booking-small.webp 360w, images/booking.webp 600w" sizes="300px" fetchpriority="high" decoding="async" width="600" height="560" class="pic-square"
+             alt="Icon of a calendar with a green tick, showing a confirmed booking">
+      </div>
+
+      <div id="booking-area">
+        <nav class="steps" aria-label="Booking steps">
+          <p class="step-now" id="step-now" aria-live="polite">Step 1 of 5: What to book</p>
+          <ol>
+            <li><a href="#sec0" data-go="1"><span class="num" aria-hidden="true">1</span>What to book</a></li>
+            <li><a href="#sec1" data-go="2"><span class="num" aria-hidden="true">2</span><span id="step2-label">Choose event</span></a></li>
+            <li><a href="#sec2" data-go="3"><span class="num" aria-hidden="true">3</span>Your details</a></li>
+            <li><a href="#sec3" data-go="4"><span class="num" aria-hidden="true">4</span>Access needs</a></li>
+            <li><a href="#sec4" data-go="5"><span class="num" aria-hidden="true">5</span>Confirm</a></li>
+          </ol>
+        </nav>
+        <div class="error-summary" id="booking-errors" tabindex="-1" role="alert" hidden></div>
+        <div class="booking-layout">
+          <form id="booking-form" novalidate>
+            <section class="form-block" aria-labelledby="sec0" data-step="1">
+              <h2 id="sec0"><span class="n" aria-hidden="true">1</span>What would you like to book?</h2>
+              <fieldset class="type-pick">
+                <legend class="sr-only">Type of booking</legend>
+                <label class="type-option"><input type="radio" name="btype" value="event" checked>
+                  <span><strong>A group or event</strong>Workshops, classes and activities</span></label>
+                <label class="type-option"><input type="radio" name="btype" value="appointment">
+                  <span><strong>A one-to-one appointment</strong>With a support worker or adviser, in person, by phone or video</span></label>
+              </fieldset>
+            </section>
+
+            <section class="form-block" aria-labelledby="sec1" id="event-block" data-step="2">
+              <h2 id="sec1"><span class="n" aria-hidden="true">2</span>Choose your event</h2>
+              <div class="field">
+                <label for="b-event">Event</label>
+                <select id="b-event" aria-describedby="event-extra b-event-err">
+                  <option value="">Select an event</option>
+                </select>
+                <p class="err" id="b-event-err"></p>
+                <p class="hint" id="event-extra" style="margin-top:0.5rem;" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <span class="label" id="places-lbl">Number of places</span>
+                <span class="hint" id="b-places-hint">Up to 4 places.</span>
+                <div class="stepper">
+                  <button type="button" id="minus" aria-label="One fewer place">&minus;</button>
+                  <input type="number" id="b-places" value="1" min="1" max="4" inputmode="numeric" aria-labelledby="places-lbl" aria-describedby="b-places-hint">
+                  <button type="button" id="plus" aria-label="One more place">+</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-block" aria-labelledby="sec1b" id="appt-block" data-step="2" hidden>
+              <h2 id="sec1b"><span class="n" aria-hidden="true">2</span>Choose your appointment</h2>
+              <div class="field">
+                <label for="a-service">Type of appointment</label>
+                <select id="a-service" aria-describedby="a-service-err">
+                  <option value="">Select a type</option>
+                </select>
+                <p class="err" id="a-service-err"></p>
+              </div>
+              <fieldset>
+                <legend>How would you like to meet?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="amode" value="In person" checked><span>In person</span></label>
+                  <label><input type="radio" name="amode" value="Phone call"><span>Phone call</span></label>
+                  <label><input type="radio" name="amode" value="Video call"><span>Video call</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <span class="label" id="a-date-lbl">Day</span>
+                <span class="hint">Evening appointments on Wednesdays. Closed on Sundays.</span>
+                <div class="date-strip" id="a-dates" role="group" aria-labelledby="a-date-lbl"></div>
+              </div>
+              <fieldset id="a-time-field" tabindex="-1">
+                <legend id="a-time-lbl">Time</legend>
+                <p class="err" id="a-time-err"></p>
+                <div class="slots" id="a-times"><p class="hint">Choose a type of appointment and a day first.</p></div>
+              </fieldset>
+            </section>
+
+            <section class="form-block" aria-labelledby="sec2" data-step="3">
+              <h2 id="sec2"><span class="n" aria-hidden="true">3</span>Your details</h2>
+              <div class="field">
+                <label for="b-name">Full name</label>
+                <input type="text" id="b-name" required autocomplete="name" aria-describedby="b-name-err">
+                <p class="err" id="b-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="b-email">Email address</label>
+                <span class="hint" id="b-email-hint">We'll send your confirmation here.</span>
+                <input type="email" id="b-email" required autocomplete="email" aria-describedby="b-email-hint b-email-err">
+                <p class="err" id="b-email-err"></p>
+              </div>
+              <div class="field">
+                <label for="b-phone">Mobile number (optional)</label>
+                <span class="hint" id="b-phone-hint">For a text reminder the day before. Needed for phone appointments.</span>
+                <input type="tel" id="b-phone" autocomplete="tel" aria-describedby="b-phone-hint b-phone-err">
+                <p class="err" id="b-phone-err"></p>
+              </div>
+            </section>
+
+            <section class="form-block" aria-labelledby="sec3" data-step="4">
+              <h2 id="sec3"><span class="n" aria-hidden="true">4</span>Anything we can do to help? <span class="hint" style="display:inline;margin:0;font-family:var(--sans);font-weight:400;">(optional)</span></h2>
+              <fieldset>
+                <legend>Tick any that apply</legend>
+              <div class="check"><input type="checkbox" id="need0" name="needs" value="Step-free access"><label for="need0">Step-free or wheelchair access</label></div>
+              <div class="check"><input type="checkbox" id="need1" name="needs" value="Hearing loop"><label for="need1">Hearing loop</label></div>
+              <div class="check"><input type="checkbox" id="need2" name="needs" value="BSL interpreter"><label for="need2">British Sign Language interpreter</label></div>
+              <div class="check"><input type="checkbox" id="need3" name="needs" value="Large print"><label for="need3">Large print materials</label></div>
+              <div class="check"><input type="checkbox" id="need4" name="needs" value="Quiet space"><label for="need4">A quiet space to take breaks</label></div>
+              </fieldset>
+              <div class="field">
+                <label for="b-other">Anything else?</label>
+                <textarea id="b-other" rows="3"></textarea>
+              </div>
+            </section>
+
+            <section class="form-block" aria-labelledby="sec4" data-step="5">
+              <h2 id="sec4"><span class="n" aria-hidden="true">5</span>Confirm</h2>
+              <div class="check">
+                <input type="checkbox" id="b-consent" required aria-describedby="b-consent-err">
+                <label for="b-consent">I agree that Wellness Central can store my details to manage this booking (<a href="contact.html#privacy">privacy notice</a>).</label>
+              </div>
+              <p class="err" id="b-consent-err"></p>
+              <button type="submit" class="btn btn-coral" style="margin-top:1rem;">Confirm booking</button>
+            </section>
+          </form>
+
+          <aside class="ticket" aria-labelledby="ticket-title">
+            <h2 id="ticket-title">Your booking</h2>
+            <dl>
+              <dt id="t-what">Event</dt><dd id="t-event">Not chosen yet</dd>
+              <dt>When</dt><dd id="t-when">–</dd>
+              <dt>Where</dt><dd id="t-where">–</dd>
+              <dt class="t-places-row">Places</dt><dd class="t-places-row" id="t-places">1</dd>
+              <dt>Cost</dt><dd id="t-cost">–</dd>
+            </dl>
+            <button type="submit" form="booking-form" class="btn">Confirm booking</button>
+            <small>You can cancel at any time by calling us.</small>
+          </aside>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Wellness Central Community Wellbeing Hub</h2>
+          <p>12 Park Lane, Coventry, CV1 2AB<br>
+          <a href="tel:03069990000">0306 999 0000</a> · <a href="mailto:wellnesscentral@gmail.com">wellnesscentral@gmail.com</a></p>
+          <p>Open Monday to Saturday. Late opening on Wednesdays until 8pm.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="services.html">Service directory</a></li>
+            <li><a href="events.html">What's on</a></li>
+            <li><a href="booking.html">Book an event</a></li>
+            <li><a href="index.html#news">News and stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="contact.html#faq">Questions and answers</a></li>
+            <li><a href="contact.html#accessibility">Accessibility</a></li>
+            <li><a href="contact.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
